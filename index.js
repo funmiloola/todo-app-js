@@ -4,6 +4,7 @@ const todoList = document.getElementById('todoList');
 const completedTask = document.getElementById('completed-task');
 const confirmDelete = document.getElementById('custom-modal');
 const cancelDelete = document.getElementById('cancel-delete');
+const noTodos = document.getElementById('no-todo')
 const deleteTodo = document.getElementById('confirm-delete');
 let todos = []
 
@@ -101,14 +102,12 @@ function appendTodos() {
     })
 }
 function noTodo() {
-    const noTodos = document.createElement('p');
-    noTodos.id = 'no-todo'
-    noTodos.classList.add('text-[#515177]','text-center','font-semibold','text-lg')
-    const existingText = document.getElementById('no-todo')
-    if(existingText) existingText.remove()
     if (todos.length === 0) {
-        noTodos.textContent = "You Have No Available Todo";
-        document.body.appendChild(noTodos);
+        noTodos.classList.add('block');
+        noTodos.classList.remove('hidden')
+    }
+    else {
+        noTodos.classList.add('hidden');
+        noTodos.classList.remove('block')
     }
 }
-
